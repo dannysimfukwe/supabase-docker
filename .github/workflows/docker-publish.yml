@@ -1,0 +1,15 @@
+name: Build and Push to Registry
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and push
+        run: |
+          docker build -t ghcr.io/dannysimfukwe/supabase-docker:latest .
+          docker push ghcr.io/dannysimfukwe/supabase-docker:latest
